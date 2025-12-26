@@ -21,6 +21,7 @@ const Logo = () => (
 const Navbar = () => {
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
+    const [caseStudiesOpen, setCaseStudiesOpen] = useState(false);
 
     const toggleMobileMenu = () => setIsMobileMenuOpen(!isMobileMenuOpen);
 
@@ -49,7 +50,31 @@ const Navbar = () => {
                 <div className="hidden lg:flex items-center gap-6 xl:gap-8">
                     <Link href="/#services" className="text-slate-300 hover:text-[#00D4FF] text-sm font-medium transition-colors">Services</Link>
                     <Link href="/data-intelligence" className="text-slate-300 hover:text-[#00D4FF] text-sm font-medium transition-colors">Data Intelligence</Link>
-                    <Link href="/case-studies/famfa" className="text-slate-300 hover:text-[#00D4FF] text-sm font-medium transition-colors">Case Studies</Link>
+
+                    {/* Case Studies Dropdown */}
+                    <div
+                        className="relative"
+                        onMouseEnter={() => setCaseStudiesOpen(true)}
+                        onMouseLeave={() => setCaseStudiesOpen(false)}
+                    >
+                        <button className="text-slate-300 hover:text-[#00D4FF] text-sm font-medium transition-colors flex items-center gap-1">
+                            Case Studies
+                            <svg className={`w-4 h-4 transition-transform ${caseStudiesOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </button>
+                        {caseStudiesOpen && (
+                            <div className="absolute top-full left-0 mt-2 w-56 bg-[#0B1221]/95 backdrop-blur-xl border border-[#00D4FF]/20 rounded-xl shadow-2xl overflow-hidden">
+                                <Link href="/case-studies/famfa" className="block px-4 py-3 text-sm text-slate-300 hover:text-white hover:bg-white/5 transition-colors border-b border-white/5">
+                                    Famfa - DMS Success
+                                </Link>
+                                <Link href="/case-studies/ecommerce" className="block px-4 py-3 text-sm text-slate-300 hover:text-white hover:bg-white/5 transition-colors">
+                                    E-commerce Platform
+                                </Link>
+                            </div>
+                        )}
+                    </div>
+
                     <Link href="/blog" className="text-slate-300 hover:text-[#00D4FF] text-sm font-medium transition-colors">Blog</Link>
                     <Link href="/about" className="text-slate-300 hover:text-[#00D4FF] text-sm font-medium transition-colors">About</Link>
                 </div>
@@ -95,13 +120,27 @@ const Navbar = () => {
                                 >
                                     Data Intelligence
                                 </Link>
-                                <Link
-                                    href="/case-studies/famfa"
-                                    onClick={toggleMobileMenu}
-                                    className="px-6 py-3 text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-colors border-b border-white/5"
-                                >
-                                    Case Studies
-                                </Link>
+
+                                {/* Case Studies Submenu */}
+                                <div className="border-b border-white/5">
+                                    <div className="px-6 py-2 text-xs font-bold text-[#00D4FF] uppercase tracking-wider">
+                                        Case Studies
+                                    </div>
+                                    <Link
+                                        href="/case-studies/famfa"
+                                        onClick={toggleMobileMenu}
+                                        className="px-6 py-2 text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-colors block"
+                                    >
+                                        → Famfa - DMS Success
+                                    </Link>
+                                    <Link
+                                        href="/case-studies/ecommerce"
+                                        onClick={toggleMobileMenu}
+                                        className="px-6 py-3 text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-colors block"
+                                    >
+                                        → E-commerce Platform
+                                    </Link>
+                                </div>
                                 <Link
                                     href="/blog"
                                     onClick={toggleMobileMenu}
