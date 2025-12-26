@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { Target, Lightbulb, Users, Award, Briefcase, GraduationCap } from 'lucide-react';
 
@@ -154,10 +155,14 @@ const TeamMember = ({ image, name, desc, delay }: TeamMemberProps) => (
             <div className="absolute inset-0 flex items-center justify-center text-slate-600">
                 <Users size={48} />
             </div>
-            <img
+            <Image
                 src={image}
                 alt={name}
+                width={400}
+                height={400}
                 className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                quality={90}
             />
             {/* Gradient Overlay */}
             <div className="absolute inset-0 bg-gradient-to-t from-[#0A192F] via-transparent to-transparent opacity-90"></div>

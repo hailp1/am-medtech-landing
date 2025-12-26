@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { Settings, Tablet, Brain } from 'lucide-react';
 
@@ -10,12 +11,17 @@ const HexagonBackground = () => (
         {/* Deep Blue Background */}
         <div className="absolute inset-0 bg-[#020617]"></div>
 
-        {/* Generated Hexagon Background Image */}
+        {/* Optimized Background Image with Next.js Image */}
         <div className="absolute inset-0 opacity-80 mix-blend-normal">
-            <div
-                className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-                style={{ backgroundImage: "url('/banner.png')" }}
-            ></div>
+            <Image
+                src="/banner.webp"
+                alt="Hexagon pattern background"
+                fill
+                priority
+                quality={85}
+                sizes="100vw"
+                className="object-cover object-center"
+            />
         </div>
 
         {/* Overlay Gradient for Text Readability */}
