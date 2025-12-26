@@ -53,7 +53,7 @@ const Navbar = () => {
 
                     {/* Case Studies Dropdown */}
                     <div
-                        className="relative"
+                        className="relative self-center"
                         onMouseEnter={() => setCaseStudiesOpen(true)}
                         onMouseLeave={() => setCaseStudiesOpen(false)}
                     >
